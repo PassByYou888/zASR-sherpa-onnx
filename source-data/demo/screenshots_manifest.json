@@ -1,0 +1,51 @@
+{
+  "schema": "zASR-sherpa-onnx-screenshots-v1",
+  "generated_on": "2026-12-23",
+  "source": "Real local runs of the zASR-sherpa-onnx service and demos on CPU with SenseVoice int8",
+  "screenshots": [
+    {
+      "file": "demos/screenshots/1700_pascal_cli.jpg",
+      "demo": "_1700_ZASR_sherpa_onnx_CLI",
+      "kind": "cli",
+      "format": "JPEG",
+      "width": 1720,
+      "height": 530,
+      "bytes": 138706,
+      "sha256": "2fe5aed06025e62b84fd2f20c86b965281927158bf50ab87723d3fde9d09468a",
+      "description": "Pascal CLI self-test 10/10 PASS terminal output (CPU int8)"
+    },
+    {
+      "file": "demos/screenshots/1701_webui_desktop.jpg",
+      "demo": "_1701_ZASR_sherpa_onnx_WebUI",
+      "kind": "webui_desktop",
+      "format": "JPEG",
+      "width": 1280,
+      "height": 900,
+      "bytes": 157197,
+      "sha256": "553d77595b536549474694cf4c60387d38ad97bc16ebefe6f439a24789e7b86d",
+      "description": "Responsive WebUI desktop transcription result for the English sample (CPU int8)"
+    },
+    {
+      "file": "demos/screenshots/1701_webui_mobile.jpg",
+      "demo": "_1701_ZASR_sherpa_onnx_WebUI",
+      "kind": "webui_mobile",
+      "format": "JPEG",
+      "width": 520,
+      "height": 1491,
+      "bytes": 134940,
+      "sha256": "f7edd5a15a7cb4d2011c9e6ebd6ac84e2b8a9fcd5c50161084109c0f4f754f5c",
+      "description": "Responsive WebUI mobile layout transcription result for the Chinese sample (CPU int8)"
+    },
+    {
+      "file": "demos/screenshots/1702_file_batch.jpg",
+      "demo": "_1702_ZASR_sherpa_onnx_FileReader",
+      "kind": "file_batch",
+      "format": "JPEG",
+      "width": 1380,
+      "height": 407,
+      "bytes": 76176,
+      "sha256": "78c1adeed1cafb2b4b13e7dbc756911794857b27fb7b60fc485c34b827a97904",
+      "description": "File batch transcription run with 2/2 English and Chinese audio files completed (CPU int8)"
+    }
+  ]
+}

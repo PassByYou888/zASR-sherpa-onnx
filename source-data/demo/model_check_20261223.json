@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "target": "<data-root>/models/sherpa-onnx-sense-voice-int8",
+  "total_bytes": 239549735,
+  "files": [
+    {
+      "file": "model.int8.onnx",
+      "bytes": 239233841,
+      "ok": true
+    },
+    {
+      "file": "tokens.txt",
+      "bytes": 315894,
+      "ok": true
+    }
+  ],
+  "missing": [],
+  "undersized": []
+}

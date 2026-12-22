@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "data": {
+    "text": "开放时间早上9点至下午5点。",
+    "raw_text": "开放时间早上9点至下午5点。",
+    "language": "zh",
+    "requested_language": "zh",
+    "language_probability": 0.0,
+    "confidence": 0.0,
+    "emotion": "neutral",
+    "event": "speech",
+    "itn": true,
+    "tags": [
+      "neutral",
+      "speech"
+    ],
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 5.622,
+        "text": "开放时间早上9点至下午5点。"
+      }
+    ],
+    "duration_s": 5.622,
+    "sample_rate": 48000,
+    "channels": 1,
+    "elapsed_s": 2.251,
+    "rtf": 0.4004,
+    "device": "cpu",
+    "compute_type": "int8",
+    "audio_path": "<repo>/samples/zh.mp3",
+    "audio_bytes": 44973,
+    "model": "sherpa-onnx-sense-voice-int8",
+    "model_id": "sherpa-onnx-sense-voice-int8",
+    "audio_format": "mp3",
+    "requested_itn": true,
+    "wall_ms": 5102.6
+  }
+}

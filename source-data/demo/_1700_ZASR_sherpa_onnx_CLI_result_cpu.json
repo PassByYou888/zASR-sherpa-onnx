@@ -1,0 +1,81 @@
+{
+  "demo": "_1700_ZASR_sherpa_onnx_CLI",
+  "time": "2026-12-23 05:24:33",
+  "endpoint": "ipc:asr",
+  "passed": 10,
+  "total": 10,
+  "ok": true,
+  "checks": [
+    {
+      "name": "service_ready",
+      "ok": true,
+      "detail": "ASR service ready: zASR-sherpa-onnx 1.0.0  app=ASR  default=sherpa-onnx-sense-voice-int8  models=1  ready=0  transcribe=0  fail=0"
+    },
+    {
+      "name": "client_connect",
+      "ok": true,
+      "detail": "endpoint=ipc:asr"
+    },
+    {
+      "name": "info",
+      "ok": true,
+      "detail": "zASR-sherpa-onnx 1.0.0  app=ASR  default=sherpa-onnx-sense-voice-int8  models=1  ready=0  transcribe=0  fail=0"
+    },
+    {
+      "name": "list_models",
+      "ok": true,
+      "detail": "count=1 default=sherpa-onnx-sense-voice-int8 sherpa-onnx-sense-voice-int8=stopped"
+    },
+    {
+      "name": "list_languages",
+      "ok": true,
+      "detail": "count=6 default=auto"
+    },
+    {
+      "name": "transcribe_sherpa_onnx",
+      "ok": true,
+      "detail": "[sherpa-onnx-sense-voice-int8 lang=en device=cpu] \"The tribal chieftain called for the boy and presented him with 50 pieces of code.\"  audio=7.18s  elapsed=2.47s rtf=0.344  emotion=neutral  event=speech"
+    },
+    {
+      "name": "error_unknown_model",
+      "ok": true,
+      "detail": "code=UNKNOWN_MODEL msg=unknown model 'no_such_model' (known: sherpa-onnx-sense-voice-int8)"
+    },
+    {
+      "name": "error_missing_audio",
+      "ok": true,
+      "detail": "code=AUDIO_NOT_FOUND msg=audio file does not exist: <repo>/demos/pascal/Binary/definitely_missing_audio.wav"
+    },
+    {
+      "name": "model_ready",
+      "ok": true,
+      "detail": "sherpa-onnx-sense-voice-int8=ready ready_total=1"
+    },
+    {
+      "name": "service_stopped",
+      "ok": true,
+      "detail": "service stopped"
+    }
+  ],
+  "transcriptions": [
+    {
+      "ok": true,
+      "model": "sherpa-onnx-sense-voice-int8",
+      "text": "The tribal chieftain called for the boy and presented him with 50 pieces of code.",
+      "language": "en",
+      "requested_language": "auto",
+      "emotion": "neutral",
+      "event": "speech",
+      "device": "cpu",
+      "audio_path": "<repo>/samples/en.mp3",
+      "audio_format": "mp3",
+      "sample_rate": 48000,
+      "duration_s": 7.18,
+      "elapsed_s": 2.466,
+      "rtf": 0.344,
+      "wall_ms": 5695.7,
+      "error_code": "",
+      "error_message": ""
+    }
+  ]
+}

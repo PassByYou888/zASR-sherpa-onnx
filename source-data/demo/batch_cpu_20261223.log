@@ -1,0 +1,14 @@
+zASR-sherpa-onnx Batch File Transcription
+Input : <repo>/samples
+Model : sherpa-onnx-sense-voice-int8 | Language: auto | ITN: on
+Bridge: http://127.0.0.1:8082/ASR/asr.transcribe
+Files : 2
+------------------------------------------------------------------------------
+[1/2] OK   en.mp3               7.18s audio    0.67s infer  RTF 0.093  [en/cpu/int8]
+       The tribal chieftain called for the boy and presented him with 50 pieces of code.
+[2/2] OK   zh.mp3               5.62s audio    0.50s infer  RTF 0.089  [zh/cpu/int8]
+       开放时间早上9点至下午5点。
+------------------------------------------------------------------------------
+Summary: 2/2 succeeded | audio 12.80s | inference 1.17s | wall 1.46s
+JSON report: <repo>/Temp/batch_out/batch_report.json
+MD report  : <repo>/Temp/batch_out/batch_report.md
