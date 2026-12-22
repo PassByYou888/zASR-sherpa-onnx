@@ -1,0 +1,59 @@
+# zASR-sherpa-onnx
+
+## Identity
+
+zASR-sherpa-onnx is the sherpa-onnx entry in the zASR series. It is a single-backend offline speech-to-text project built around SenseVoiceSmall int8 ONNX and the sherpa-onnx runtime.
+
+App: ASR. Endpoint: ipc:asr. Default model id: sherpa-onnx-sense-voice-int8. License: Apache-2.0.
+
+## Capabilities
+
+- Offline automatic speech recognition for Mandarin Chinese (zh), Cantonese (yue), English (en), Japanese (ja), and Korean (ko), with automatic language detection.
+- SenseVoice int8 quantized ONNX model executed by sherpa-onnx on CPU via ONNX Runtime; num_threads 2.
+- Output includes punctuation and ITN-normalized numbers, detected language, emotion tag, and audio-event tag.
+- No calibrated confidence or language probability is exposed by sherpa-onnx; confidence and language_probability are 0.0.
+- Single full-duration segment per transcript; no word timestamps.
+- LingoFuse service exposes asr.info, asr.health, asr.list_models, asr.list_languages, asr.transcribe, asr.ping, asr.bye, and asr.shutdown.
+- HTTP demos through the LingoFuse HTTP Bridge: responsive WebUI and mobile web demo, plus audio-file batch transcription with JSON and Markdown reports.
+- Pascal client units in clients/pascal; FPC 3.2.2 CLI self-test passes 10/10 checks.
+
+## Model source
+
+- Export model: https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17
+- ModelScope mirror: https://www.modelscope.cn/models/PassByYou888/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17
+- Upstream model family: https://github.com/FunAudioLLM/SenseVoice
+- Upstream runtime: https://github.com/k2-fsa/sherpa-onnx
+- Required runtime files: model.int8.onnx (239,233,841 bytes), tokens.txt (315,894 bytes); total 239,549,735 bytes.
+
+## Quick commands
+
+```powershell
+$env:ASR_LAB_ROOT = "<path-to-data-root>"
+python scripts\download_models.py --check
+python -X utf8 asr_lf_service.py --selftest --audio samples\zh.mp3 --language zh
+.\demos\pascal\Binary\_1700_ZASR_sherpa_onnx_CLI.exe --auto
+powershell -ExecutionPolicy Bypass -File demos\web\_1701_ZASR_sherpa_onnx_WebUI\start_web_demo.ps1
+python -X utf8 demos\file_batch\_1702_ZASR_sherpa_onnx_FileReader\transcribe_files.py --input samples --out-dir out_batch
+```
+
+## Verified results
+
+- Model check: ok true; 2 files, total 239,549,735 bytes.
+- One-shot self-test CPU Chinese sample: ok true; 5.622 s audio, elapsed 2.251 s, RTF 0.4004, device cpu, compute type int8.
+- Pascal CLI CPU: 10/10 PASS; en.mp3 (7.18 s) transcribed in 2.47 s, RTF 0.344, device cpu, language en, emotion neutral, event speech.
+- WebUI CPU: en.mp3 2.73 s (RTF 0.380) desktop screenshot run; zh.mp3 0.48 s (RTF 0.085) mobile screenshot run.
+- File batch CPU: 2/2 succeeded; 12.80 s audio, 1.17 s inference, wall 1.46 s, RTF 0.093 en and 0.089 zh.
+
+## Main files
+
+- asr_lf_service.py: service entry point.
+- src/zasr/workers/sherpa_onnx.py: SenseVoice worker adapter.
+- config/service.json: single-model configuration.
+- scripts/download_models.py: model downloader and verifier.
+- clients/pascal/: Pascal client units.
+- demos/pascal/_1700_ZASR_sherpa_onnx_CLI/: Pascal CLI demo.
+- demos/web/_1701_ZASR_sherpa_onnx_WebUI/: WebUI and mobile web demo.
+- demos/file_batch/_1702_ZASR_sherpa_onnx_FileReader/: audio-file batch demo.
+- demos/screenshots/: real-run screenshots.
+- source-data/demo/: sanitized verification evidence.
+- docs/: API, build/run, demos, dependencies, and models documentation.
