@@ -1,0 +1,47 @@
+{
+  "app": "ASR",
+  "endpoint": "ipc:asr",
+  "out_dir": "${ASR_LAB_ROOT}/out",
+  "log_dir": "logs",
+  "default_model": "sherpa-onnx-sense-voice-int8",
+  "max_audio_bytes": 268435456,
+  "worker_start_timeout_s": 300,
+  "worker_call_timeout_s": 300,
+  "models": {
+    "sherpa-onnx-sense-voice-int8": {
+      "title": "SenseVoice int8 multilingual speech recognition via sherpa-onnx (zh/en/ja/ko/yue) - zASR-sherpa-onnx standalone edition",
+      "upstream": "https://github.com/k2-fsa/sherpa-onnx",
+      "runtime": "sherpa-onnx / ONNX Runtime",
+      "license": "Apache-2.0",
+      "adapter": "sherpa_onnx",
+      "aliases": [
+        "sherpa-onnx",
+        "sherpa-onnx-sense-voice",
+        "sherpa-onnx-sense-voice-int8",
+        "sensevoice-int8",
+        "sense-voice-onnx",
+        "sherpa"
+      ],
+      "enabled": true,
+      "python": "${ASR_LAB_ROOT}/envs/sherpa-onnx/Scripts/python.exe",
+      "model_dir": "${ASR_LAB_ROOT}/models/sherpa-onnx-sense-voice-int8",
+      "required_files": [
+        "model.int8.onnx",
+        "tokens.txt"
+      ],
+      "provider": "cpu",
+      "num_threads": 2,
+      "language": "auto",
+      "use_itn": true,
+      "languages": [
+        "auto",
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "yue"
+      ],
+      "notes": "Offline SenseVoiceSmall int8 ONNX weights exported for sherpa-onnx. The recognizer is initialised with language=auto; request language is validated against auto/zh/en/ja/ko/yue and the detected SenseVoice language is returned. sherpa-onnx returns text plus optional emotion/event tags but no calibrated confidence. CPU ONNX Runtime is the verified path."
+    }
+  }
+}
